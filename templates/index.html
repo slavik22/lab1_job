@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Головна - Web3 Jobs Platform{% endblock %}
+
+{% block content %}
+<div class="content-wrapper text-center">
+    <h1 class="display-4 fw-bold mb-4">
+        Знайди роботу в Web3 🚀
+    </h1>
+    <p class="lead text-muted mb-5">
+        Перша платформа з зарплатами в криптовалюті, роботою в DAO та on-chain верифікацією
+    </p>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="stat-card mb-3">
+                <h2 class="display-6">{{ stats.total_jobs }}</h2>
+                <p class="mb-0">Активних вакансій</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card mb-3">
+                <h2 class="display-6">{{ stats.dao_jobs }}</h2>
+                <p class="mb-0">DAO вакансій</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card mb-3">
+                <h2 class="display-6">{{ stats.companies }}</h2>
+                <p class="mb-0">Компаній</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-10 mx-auto">
+            <div class="card p-4">
+                <h3 class="mb-4">🌟 Унікальні можливості</h3>
+                <div class="row text-start">
+                    <div class="col-md-6 mb-3">
+                        <h5><i class="bi bi-currency-bitcoin text-warning"></i> Зарплата в токенах</h5>
+                        <p class="text-muted">ETH, USDC, DAI та інші криптовалюти</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h5><i class="bi bi-bank text-primary"></i> DAO вакансії</h5>
+                        <p class="text-muted">Робота в децентралізованих організаціях</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h5><i class="bi bi-shield-check text-success"></i> Smart Contract Escrow</h5>
+                        <p class="text-muted">Гарантована оплата через смарт-контракти</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h5><i class="bi bi-patch-check text-info"></i> On-chain репутація</h5>
+                        <p class="text-muted">Верифікація через ENS та blockchain</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h5><i class="bi bi-image text-danger"></i> NFT Portfolio</h5>
+                        <p class="text-muted">Покажи свої Web3 проекти</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h5><i class="bi bi-wallet2 text-warning"></i> Wallet Login</h5>
+                        <p class="text-muted">Вхід через Web3 гаманець</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-wrapper">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>🔥 Нові вакансії</h2>
+        <a href="{{ url_for('jobs_list') }}" class="btn btn-outline-primary">
+            Всі вакансії <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+
+    {% if jobs %}
+        {% for job in jobs %}
+        <div class="card job-card mb-3">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h5 class="card-title mb-2">
+                            <a href="{{ url_for('job_detail', job_id=job.id) }}" class="text-decoration-none text-dark">
+                                {{ job.title }}
+                            </a>
+                            {% if job.is_dao_job %}
+                                <span class="badge badge-dao">DAO</span>
+                            {% endif %}
+                        </h5>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-building"></i> {{ job.company.name }}
+                            {% if job.company.is_verified %}
+                                <i class="bi bi-patch-check-fill text-primary" title="Верифікована"></i>
+                            {% endif %}
+                        </p>
+                        <div>
+                            <span class="badge bg-light text-dark me-2">
+                                <i class="bi bi-geo-alt"></i> {{ job.location_type }}
+                            </span>
+                            <span class="badge bg-light text-dark me-2">
+                                <i class="bi bi-briefcase"></i> {{ job.job_type }}
+                            </span>
+                            {% if job.uses_escrow %}
+                                <span class="badge bg-success">
+                                    <i class="bi bi-lock"></i> Escrow
+                                </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div class="mb-2">
+                            <span class="badge-crypto">
+                                <i class="bi bi-currency-bitcoin"></i>
+                                {{ job.salary_min }} - {{ job.salary_max }} {{ job.salary_token }}
+                            </span>
+                        </div>
+                        {% if job.salary_usd_equivalent %}
+                            <small class="text-muted">~${{ job.salary_usd_equivalent }}</small>
+                        {% endif %}
+                        <div class="mt-2">
+                            <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-sm btn-primary">
+                                Детальніше <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> Поки що немає активних вакансій
+        </div>
+    {% endif %}
+</div>
+
+<div class="content-wrapper text-center">
+    <h2 class="mb-4">Готовий почати?</h2>
+    <p class="lead text-muted mb-4">Приєднуйся до майбутнього роботи вже сьогодні!</p>
+    <div>
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+            <i class="bi bi-person-plus"></i> Зареєструватися як кандидат
+        </a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-building"></i> Я рекрутер
+        </a>
+    </div>
+</div>
+{% endblock %}

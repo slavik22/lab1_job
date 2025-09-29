@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Дашборд користувача{% endblock %}
+{% block content %}
+<h1>Мій дашборд</h1>
+<h3>Мої заявки</h3>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Вакансія</th>
+      <th>Компанія</th>
+      <th>Статус</th>
+      <th>Дата подачі</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+    <tr>
+      <td>{{ app.job.title }}</td>
+      <td>{{ app.job.company.name }}</td>
+      <td>{{ app.status }}</td>
+      <td>{{ app.applied_at.strftime('%d.%m.%Y') }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

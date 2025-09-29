@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Профіль{% endblock %}
+{% block content %}
+<h1>Мій профіль</h1>
+<form method="POST">
+  {% for field in ['full_name','phone','telegram','discord','github','linkedin','portfolio_url','ens_domain','skills','experience_years','bio','preferred_tokens','nft_portfolio'] %}
+  <div class="mb-3">
+    <label class="form-label">{{ field.replace('_',' ').title() }}</label>
+    {% if field in ['skills','bio','nft_portfolio'] %}
+        <textarea class="form-control" name="{{ field }}">{{ getattr(current_user.profile, field) or '' }}</textarea>
+    {% else %}
+    <input type="text" class="form-control" name="{{ field }}" value="{{ getattr(current_user.profile, field) or '' }}">
+
+    {% endif %}
+  </div>
+  {% endfor %}
+  <button type="submit" class="btn btn-primary">Оновити профіль</button>
+</form>
+{% endblock %}

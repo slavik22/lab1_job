@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }}{% endblock %}
+{% block content %}
+<h1>{{ job.title }}</h1>
+<p><strong>Компанія:</strong> {{ job.company.name }}</p>
+<p>{{ job.description }}</p>
+<p><strong>Вимоги:</strong> {{ job.requirements }}</p>
+<p><strong>Обов'язки:</strong> {{ job.responsibilities }}</p>
+<p><strong>Тип:</strong> {{ job.job_type }}, <strong>Рівень досвіду:</strong> {{ job.experience_level }}</p>
+<p><strong>Локація:</strong> {{ job.location }}</p>
+
+{% if current_user.is_authenticated and current_user.role == 'user' %}
+  {% if not has_applied %}
+  <form action="{{ url_for('apply_job', job_id=job.id) }}" method="POST">
+    <div class="mb-3">
+      <label for="cover_letter" class="form-label">Супровідний лист</label>
+      <textarea class="form-control" id="cover_letter" name="cover_letter" rows="4"></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="resume_url" class="form-label">Посилання на резюме</label>
+      <input type="url" class="form-control" id="resume_url" name="resume_url">
+    </div>
+    <button type="submit" class="btn btn-success">Подати заявку</button>
+  </form>
+  {% else %}
+  <div class="alert alert-info">Ви вже подали заявку на цю вакансію.</div>
+  {% endif %}
+{% endif %}
+{% endblock %}

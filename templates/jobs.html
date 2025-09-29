@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Вакансії{% endblock %}
+{% block content %}
+<h1 class="mb-4">Список вакансій</h1>
+
+<div class="row">
+    {% for job in jobs.items %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ job.title }}</h5>
+                <p class="card-text">{{ job.description[:150] }}...</p>
+                <p class="card-text"><small class="text-muted">{{ job.company.name }}</small></p>
+                <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-primary btn-sm">Деталі</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<nav aria-label="Page navigation">
+  <ul class="pagination">
+    {% if jobs.has_prev %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('jobs_list', page=jobs.prev_num) }}">Попередня</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Попередня</span></li>
+    {% endif %}
+    {% if jobs.has_next %}
+      <li class="page-item"><a class="page-link" href="{{ url_for('jobs_list', page=jobs.next_num) }}">Наступна</a></li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Наступна</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}

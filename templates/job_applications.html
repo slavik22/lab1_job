@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Заявки на {{ job.title }}{% endblock %}
+{% block content %}
+<h1>Заявки на вакансію: {{ job.title }}</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th>Кандидат</th>
+      <th>Статус</th>
+      <th>Дата</th>
+      <th>Дії</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for app in applications %}
+    <tr>
+      <td>{{ app.user.profile.full_name or app.user.email }}</td>
+      <td>{{ app.status }}</td>
+      <td>{{ app.applied_at.strftime('%d.%m.%Y') }}</td>
+      <td>
+        <form action="{{ url_for('update_application', app_id=app.id) }}" method="POST">
+          <select name="status" class="form-select form-select-sm mb-1">
+            {% for s in ['pending','reviewed','interview','accepted','rejected'] %}
+              <option value="{{ s }}" {% if app.status == s %}selected{% endif %}>{{ s.title() }}</option>
+            {% endfor %}
+          </select>
+          <input type="text" name="recruiter_notes" class="form-control form-control-sm mb-1" value="{{ app.recruiter_notes }}">
+          <button class="btn btn-sm btn-success" type="submit">Оновити</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

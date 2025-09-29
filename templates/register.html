@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Реєстрація - Web3 Jobs{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Створити акаунт</h2>
+                <p class="text-muted">Приєднуйся до Web3 спільноти</p>
+            </div>
+
+            <form method="POST" action="{{ url_for('register') }}">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email адреса</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Пароль</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                    <div class="form-text">Мінімум 6 символів</div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="role" class="form-label">Роль</label>
+                    <select class="form-select" id="role" name="role" required>
+                        <option value="user" selected>Кандидат (шукаю роботу)</option>
+                        <option value="recruiter">Рекрутер (публікую вакансії)</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="wallet_address" class="form-label">
+                        <i class="bi bi-wallet2"></i> Wallet адреса (опціонально)
+                    </label>
+                    <input type="text" class="form-control" id="wallet_address" name="wallet_address"
+                           placeholder="0x...">
+                    <div class="form-text">Для Web3 автентифікації та криптовалютних виплат</div>
+                </div>
+
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label" for="terms">
+                        Я погоджуюсь з умовами використання та політикою конфіденційності
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 mb-3">
+                    <i class="bi bi-person-plus"></i> Зареєструватися
+                </button>
+
+                <div class="text-center">
+                    <p class="text-muted">Вже є акаунт?
+                        <a href="{{ url_for('login') }}">Увійти</a>
+                    </p>
+                </div>
+            </form>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="text-muted mb-3">Або увійти через</p>
+                <button class="btn btn-outline-dark w-100 mb-2" disabled>
+                    <i class="bi bi-wallet"></i> MetaMask (Coming Soon)
+                </button>
+                <button class="btn btn-outline-primary w-100" disabled>
+                    <i class="bi bi-coin"></i> WalletConnect (Coming Soon)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

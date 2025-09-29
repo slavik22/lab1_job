@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title if job else 'Нова вакансія' }}{% endblock %}
+{% block content %}
+<h1>{{ job.title if job else 'Створити вакансію' }}</h1>
+<form method="POST">
+  {% for field in ['title','description','requirements','responsibilities','salary_min','salary_max','salary_token','salary_usd_equivalent','job_type','experience_level','location_type','location','skills_required','benefits'] %}
+  <div class="mb-3">
+    <label class="form-label">{{ field.replace('_',' ').title() }}</label>
+    {% if field in ['description','requirements','responsibilities','skills_required','benefits'] %}
+      <textarea class="form-control" name="{{ field }}">{{ getattr(job, field, '') if job else '' }}</textarea>
+    {% else %}
+      <input type="text" class="form-control" name="{{ field }}" value="{{ getattr(job, field, '') if job else '' }}">
+    {% endif %}
+  </div>
+  {% endfor %}
+
+  {% for checkbox in ['is_dao_job','uses_escrow','required_on_chain_proof','is_active'] %}
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" name="{{ checkbox }}" {% if job and getattr(job, checkbox) %}checked{% endif %}>
+    <label class="form-check-label">{{ checkbox.replace('_',' ').title() }}</label>
+  </div>
+  {% endfor %}
+
+  <button type="submit" class="btn btn-primary">Зберегти</button>
+</form>
+{% endblock %}
